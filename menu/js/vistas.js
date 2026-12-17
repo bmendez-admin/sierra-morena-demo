@@ -1,32 +1,8 @@
 import { crear, icono, vaciar } from '../../shared/js/utils/dom.js';
-import { textoPrecio } from '../../shared/js/utils/format.js';
+import { resumenOpciones, textoPrecio } from '../../shared/js/utils/format.js';
 
 const URL_SEGURA = /^https:\/\//i;
 let observador = null;
-
-function plural(palabra) {
-  const texto = palabra.toLowerCase();
-  if (texto.endsWith('ón')) return `${texto.slice(0, -2)}ones`;
-  if (/[aeiouáéíóú]$/.test(texto)) return `${texto}s`;
-  return `${texto}es`;
-}
-
-function unirOpciones(nombres) {
-  const lista = nombres.map((nombre, indice) => (indice === 0 ? nombre : nombre.toLowerCase()));
-  if (lista.length <= 1) return lista.join('');
-  return `${lista.slice(0, -1).join(', ')} o ${lista.at(-1)}`;
-}
-
-export function resumenOpciones(producto) {
-  const partes = producto.grupos
-    .filter((grupo) => grupo.requerido && grupo.opciones.length > 0)
-    .map((grupo) =>
-      grupo.opciones.length <= 3
-        ? unirOpciones(grupo.opciones.map((opcion) => opcion.nombre))
-        : `${grupo.opciones.length} ${plural(grupo.nombre)}`,
-    );
-  return partes.length > 0 ? partes.join(' · ') : producto.descripcion;
-}
 
 export function fotoProducto(producto, { clase, conTexto }) {
   if (producto.foto_url) {

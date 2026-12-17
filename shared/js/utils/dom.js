@@ -52,6 +52,11 @@ export function crear(etiqueta, opciones = {}, hijos = []) {
   return nodo;
 }
 
+export function agregar(nodo, ...hijos) {
+  nodo.append(...hijos.filter((hijo) => hijo !== null && hijo !== undefined && hijo !== false));
+  return nodo;
+}
+
 export function vaciar(nodo) {
   nodo.replaceChildren();
 }

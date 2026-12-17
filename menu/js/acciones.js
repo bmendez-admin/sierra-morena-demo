@@ -1,6 +1,7 @@
 import { CONFIG } from '../../shared/js/config.js';
 import { crearAviso } from '../../shared/js/api/avisos.js';
 import { aErrorApp } from '../../shared/js/errores.js';
+import { confirmarAccion } from '../../shared/js/utils/dialogos.js';
 import { crear, icono, vaciar } from '../../shared/js/utils/dom.js';
 import { mostrarToast } from '../../shared/js/utils/toast.js';
 
@@ -90,26 +91,6 @@ function iniciarEspera(boton, accion, fin) {
   actualizar();
 }
 
-function confirmar(dialogo, accion, numeroMesa) {
-  vaciar(dialogo);
-  dialogo.setAttribute('aria-labelledby', 'confirmar-titulo');
-  dialogo.append(
-    crear('form', { attrs: { method: 'dialog' } }, [
-      crear('h2', { clase: 'dialogo__titulo', texto: accion.titulo, attrs: { id: 'confirmar-titulo' } }),
-      crear('p', { clase: 'dialogo__texto', texto: accion.texto(numeroMesa) }),
-      crear('div', { clase: 'dialogo__acciones' }, [
-        crear('button', { clase: 'boton boton--fantasma', texto: 'Cancelar', attrs: { value: 'cancelar' } }),
-        crear('button', { clase: 'boton boton--primario', texto: accion.confirmar, attrs: { value: 'confirmar', autofocus: true } }),
-      ]),
-    ]),
-  );
-  dialogo.returnValue = '';
-  return new Promise((resolver) => {
-    dialogo.addEventListener('close', () => resolver(dialogo.returnValue === 'confirmar'), { once: true });
-    dialogo.showModal();
-  });
-}
-
 function crearBotonAccion(accion, { token, mesa, dialogo }) {
   let ocupado = false;
   const boton = crear('button', { clase: `boton ${accion.estilo}`, attrs: { type: 'button' } });
@@ -121,7 +102,11 @@ function crearBotonAccion(accion, { token, mesa, dialogo }) {
     if (ocupado || boton.disabled) return;
     ocupado = true;
     try {
-      const aceptado = await confirmar(dialogo, accion, mesa.numero);
+      const aceptado = await confirmarAccion(dialogo, {
+        titulo: accion.titulo,
+        texto: accion.texto(mesa.numero),
+        confirmar: accion.confirmar,
+      });
       if (!aceptado) return;
       pintarEnviando(boton, accion);
       await crearAviso(token, accion.tipo);

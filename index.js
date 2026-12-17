@@ -1,5 +1,7 @@
+import { reiniciarAlmacen } from './shared/js/mocks/almacen.mock.js';
 import { listarMesasDemo } from './shared/js/mocks/catalogo.mock.js';
 import { crear } from './shared/js/utils/dom.js';
+import { mostrarToast } from './shared/js/utils/toast.js';
 
 const lista = document.getElementById('lista-mesas');
 
@@ -15,3 +17,8 @@ try {
 } catch {
   lista.append(crear('li', { texto: 'No se pudieron cargar las mesas de prueba.' }));
 }
+
+document.getElementById('reiniciar-datos').addEventListener('click', () => {
+  reiniciarAlmacen();
+  mostrarToast('Datos de prueba reiniciados.');
+});

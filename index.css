@@ -79,6 +79,23 @@ body {
 
 .inicio__pendientes li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: var(--espacio-2);
+}
+
+.inicio__pantalla {
+  color: var(--color-marca-texto);
+  font-weight: var(--peso-fuerte);
+}
+
+.inicio__reiniciar {
+  align-self: flex-start;
+  border-color: var(--color-marca-borde);
+  color: var(--color-marca-texto);
+}
+
+.inicio__reiniciar:hover:not(:disabled) {
+  background: var(--color-marca);
 }

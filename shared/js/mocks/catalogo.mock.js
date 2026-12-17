@@ -9,7 +9,7 @@ export function esperar(ms = CONFIG.MOCK_LATENCIA_MS) {
   return new Promise((resolver) => window.setTimeout(resolver, ms));
 }
 
-async function leerJSON(ruta) {
+export async function leerJSON(ruta) {
   if (!cache.has(ruta)) {
     const peticion = fetch(new URL(ruta, CONFIG.RUTA_DATOS), { cache: 'no-store' })
       .then((respuesta) => {
@@ -25,10 +25,18 @@ async function leerJSON(ruta) {
   return cache.get(ruta);
 }
 
+export async function menuNormalizado() {
+  return normalizarMenu(await leerJSON('menu.json'));
+}
+
+export async function mesasConfiguradas() {
+  const { mesas } = await leerJSON('demo/mesas.json');
+  return mesas.map(({ numero, token_qr }) => ({ id: `mesa-${numero}`, numero, token_qr }));
+}
+
 export async function obtenerMenu() {
   await esperar();
-  const fuente = await leerJSON('menu.json');
-  return normalizarMenu(fuente);
+  return menuNormalizado();
 }
 
 export async function obtenerNegocio() {
@@ -36,14 +44,18 @@ export async function obtenerNegocio() {
   return leerJSON('negocio.json');
 }
 
-export async function resolverMesa(token) {
+export async function buscarMesaPorToken(token) {
   if (typeof token !== 'string' || !PATRON_TOKEN.test(token)) return null;
-  const { mesas } = await leerJSON('demo/mesas.json');
-  const mesa = mesas.find((registro) => registro.token_qr === token.toLowerCase());
+  const mesas = await mesasConfiguradas();
+  return mesas.find((mesa) => mesa.token_qr === token.toLowerCase()) ?? null;
+}
+
+export async function resolverMesa(token) {
+  const mesa = await buscarMesaPorToken(token);
   return mesa ? { numero: mesa.numero } : null;
 }
 
 export async function listarMesasDemo() {
-  const { mesas } = await leerJSON('demo/mesas.json');
+  const mesas = await mesasConfiguradas();
   return mesas.map(({ numero, token_qr }) => ({ numero, token_qr }));
 }

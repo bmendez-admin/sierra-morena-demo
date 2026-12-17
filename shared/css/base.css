@@ -9,6 +9,10 @@ html {
   text-size-adjust: 100%;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: var(--fuente-texto);

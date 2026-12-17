@@ -1,0 +1,10 @@
+{
+  "ficticio": true,
+  "contrasena_demo": "demo1234",
+  "usuarios": [
+    { "id": "usr-dueno", "nombre": "Dueño", "correo": "dueno@sierramorena.demo", "rol": "dueno" },
+    { "id": "usr-mesero-1", "nombre": "Luis", "correo": "mesero1@sierramorena.demo", "rol": "mesero" },
+    { "id": "usr-mesero-2", "nombre": "Ana", "correo": "mesero2@sierramorena.demo", "rol": "mesero" },
+    { "id": "usr-cocina", "nombre": "Cocina", "correo": "cocina@sierramorena.demo", "rol": "cocina" }
+  ]
+}

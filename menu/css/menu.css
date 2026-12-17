@@ -1,7 +1,3 @@
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-
 body {
   background: var(--color-fondo-exterior);
 }
@@ -304,35 +300,6 @@ body {
 .barra__aviso svg {
   flex-shrink: 0;
   color: var(--color-acento-texto);
-}
-
-.hoja {
-  width: 100%;
-  max-width: var(--ancho-movil);
-  max-height: 88dvh;
-  margin: auto auto 0;
-  padding: 0;
-  overflow-y: auto;
-  border: 0;
-  border-radius: var(--radio-xl) var(--radio-xl) 0 0;
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  overscroll-behavior: contain;
-}
-
-.hoja::backdrop {
-  background: rgba(20, 17, 16, 0.55);
-}
-
-.hoja[open] {
-  animation: subir 240ms var(--curva) both;
-}
-
-@keyframes subir {
-  from {
-    transform: translateY(32px);
-    opacity: 0;
-  }
 }
 
 .hoja__foto {
