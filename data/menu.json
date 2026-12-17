@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "precios_de_ejemplo": true,
+  "indicaciones": {
+    "con-todo": "Con todo",
+    "sin-cebolla": "Sin cebolla",
+    "sin-rabano": "Sin rábano",
+    "sin-crema": "Sin crema",
+    "caldo-aparte": "Caldo aparte",
+    "salsa-aparte": "Salsa aparte"
+  },
+  "categorias": [
+    {
+      "clave": "pozole",
+      "nombre": "Pozole",
+      "productos": [
+        {
+          "clave": "pozole",
+          "nombre": "Pozole",
+          "descripcion": "Pozole tradicional servido con sus complementos.",
+          "precio_base": 85,
+          "etiqueta": "El más pedido",
+          "grupos": [
+            {
+              "clave": "tamano",
+              "nombre": "Tamaño",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": [
+                { "nombre": "Mediano", "precio_extra": 0 },
+                { "nombre": "Grande", "precio_extra": 25 }
+              ]
+            },
+            {
+              "clave": "carne",
+              "nombre": "Carne",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": [
+                "Pierna",
+                "Lengua",
+                "Pata",
+                "Cabeza",
+                "Surtido",
+                "Cuero",
+                { "nombre": "Trompa", "disponible": false }
+              ]
+            }
+          ],
+          "indicaciones": ["con-todo", "sin-cebolla", "sin-rabano", "caldo-aparte"]
+        }
+      ]
+    },
+    {
+      "clave": "tostadas",
+      "nombre": "Tostadas",
+      "productos": [
+        {
+          "clave": "tostadas",
+          "nombre": "Tostadas",
+          "descripcion": "Orden de tostadas con la carne de tu elección.",
+          "precio_base": 70,
+          "unidad": "la orden",
+          "grupos": [
+            {
+              "clave": "carne",
+              "nombre": "Carne",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Pierna", "Pollo", "Lengua", "Pata", "Cabeza", "Surtido", "Cuero", "Trompa"]
+            }
+          ],
+          "indicaciones": ["con-todo", "sin-crema", "salsa-aparte"]
+        }
+      ]
+    },
+    {
+      "clave": "enchiladas",
+      "nombre": "Enchiladas",
+      "productos": [
+        {
+          "clave": "enchiladas",
+          "nombre": "Enchiladas",
+          "descripcion": "Orden de enchiladas con el relleno de tu elección.",
+          "precio_base": 80,
+          "unidad": "la orden",
+          "grupos": [
+            {
+              "clave": "relleno",
+              "nombre": "Relleno",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Pierna", "Pollo", "Queso"]
+            }
+          ],
+          "indicaciones": ["sin-cebolla", "sin-crema", "salsa-aparte"]
+        }
+      ]
+    },
+    {
+      "clave": "tacos-dorados",
+      "nombre": "Tacos dorados",
+      "productos": [
+        {
+          "clave": "tacos-dorados",
+          "nombre": "Tacos dorados",
+          "descripcion": "Orden de tacos dorados con la carne de tu elección.",
+          "precio_base": 70,
+          "unidad": "la orden",
+          "grupos": [
+            {
+              "clave": "carne",
+              "nombre": "Carne",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Pierna", "Pollo"]
+            }
+          ],
+          "indicaciones": ["con-todo", "sin-crema", "salsa-aparte"]
+        }
+      ]
+    },
+    {
+      "clave": "flautas",
+      "nombre": "Flautas",
+      "productos": [
+        {
+          "clave": "flautas",
+          "nombre": "Flautas",
+          "descripcion": "Orden de flautas con el relleno de tu elección.",
+          "precio_base": 75,
+          "unidad": "la orden",
+          "grupos": [
+            {
+              "clave": "relleno",
+              "nombre": "Relleno",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Pierna", "Pollo", "Requesón"]
+            }
+          ],
+          "indicaciones": ["con-todo", "sin-crema", "salsa-aparte"]
+        }
+      ]
+    },
+    {
+      "clave": "pellizcadas",
+      "nombre": "Pellizcadas",
+      "productos": [
+        {
+          "clave": "pellizcadas",
+          "nombre": "Pellizcadas",
+          "descripcion": "Pellizcada con la carne de tu elección.",
+          "precio_base": 45,
+          "unidad": "cada una",
+          "grupos": [
+            {
+              "clave": "carne",
+              "nombre": "Carne",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Pierna", "Pollo", "Lengua", "Pata", "Cabeza", "Surtido", "Cuero", "Trompa"]
+            }
+          ],
+          "indicaciones": ["con-todo", "sin-cebolla", "salsa-aparte"]
+        }
+      ]
+    },
+    {
+      "clave": "refrescos",
+      "nombre": "Refrescos",
+      "productos": [
+        {
+          "clave": "refresco",
+          "nombre": "Refresco",
+          "descripcion": "Refresco de vidrio o de tapa rosca.",
+          "precio_base": 30,
+          "grupos": [
+            {
+              "clave": "presentacion",
+              "nombre": "Presentación",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": [
+                { "nombre": "Vidrio", "precio_extra": 0 },
+                { "nombre": "Tapa rosca", "precio_extra": 5 }
+              ]
+            },
+            {
+              "clave": "sabor",
+              "nombre": "Sabor",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Coca", "Fanta", "Sprite", "Sidral", "Fresca"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clave": "aguas-frescas",
+      "nombre": "Aguas frescas",
+      "productos": [
+        {
+          "clave": "agua-fresca",
+          "nombre": "Agua fresca",
+          "descripcion": "Agua fresca de sabor del día.",
+          "precio_base": 40,
+          "grupos": [
+            {
+              "clave": "tamano",
+              "nombre": "Tamaño",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": [
+                { "nombre": "1/2 litro", "precio_extra": 0 },
+                { "nombre": "1 litro", "precio_extra": 25 }
+              ]
+            },
+            {
+              "clave": "sabor",
+              "nombre": "Sabor",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Horchata", "Jamaica", "Fresa", "Limón", "Piña", "Melón", "Guayaba"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clave": "postres",
+      "nombre": "Postres",
+      "productos": [
+        { "clave": "pay-de-queso", "nombre": "Pay de queso", "precio_base": 45, "grupos": [] },
+        { "clave": "arroz-con-leche", "nombre": "Arroz con leche", "precio_base": 45, "grupos": [] },
+        { "clave": "gelatina-mosaico", "nombre": "Gelatina mosaico", "precio_base": 45, "grupos": [] },
+        { "clave": "flan", "nombre": "Flan", "precio_base": 45, "disponible": false, "grupos": [] }
+      ]
+    },
+    {
+      "clave": "extras",
+      "nombre": "Extras",
+      "productos": [
+        { "clave": "granos-de-pozole", "nombre": "Granos de pozole", "precio_base": 20, "grupos": [] },
+        { "clave": "cafe-de-molino", "nombre": "Café de molino", "precio_base": 25, "grupos": [] },
+        { "clave": "cafe-de-grano", "nombre": "Café de grano", "precio_base": 30, "grupos": [] },
+        {
+          "clave": "nanchis",
+          "nombre": "Nanchis",
+          "precio_base": 40,
+          "grupos": [
+            {
+              "clave": "preparacion",
+              "nombre": "Preparación",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Enmielados", "Con chile"]
+            },
+            {
+              "clave": "tamano",
+              "nombre": "Tamaño",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": [
+                { "nombre": "1/4 litro", "precio_extra": 0 },
+                { "nombre": "1/2 litro", "precio_extra": 30 },
+                { "nombre": "1 litro", "precio_extra": 90 }
+              ]
+            }
+          ]
+        },
+        {
+          "clave": "ciruelas",
+          "nombre": "Ciruelas",
+          "precio_base": 40,
+          "grupos": [
+            {
+              "clave": "preparacion",
+              "nombre": "Preparación",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": ["Enmieladas", "Con chile"]
+            },
+            {
+              "clave": "tamano",
+              "nombre": "Tamaño",
+              "seleccion": "unica",
+              "requerido": true,
+              "opciones": [
+                { "nombre": "1/4 litro", "precio_extra": 0 },
+                { "nombre": "1/2 litro", "precio_extra": 30 },
+                { "nombre": "1 litro", "precio_extra": 90 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

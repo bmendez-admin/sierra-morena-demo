@@ -1,0 +1,10 @@
+{
+  "ficticio": true,
+  "mesas": [
+    { "numero": 1, "token_qr": "3f8c2a91-6d4e-4b7a-9c1f-2e5d8a7b4c10" },
+    { "numero": 2, "token_qr": "a7d1e5c3-2b9f-4e6a-8d0c-1f4b7e9a3c22" },
+    { "numero": 3, "token_qr": "5b9e7f2d-8c1a-4d3e-b6f0-9a2c4e8d1b37" },
+    { "numero": 4, "token_qr": "c2e4a8f6-1d7b-4a9c-8e3f-6b0d2a5c9e48" },
+    { "numero": 5, "token_qr": "e9a3c7b5-4f2d-4c8e-a1b6-3d7f9c2e5a59" }
+  ]
+}

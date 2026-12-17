@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sierra Morena · Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="shared/css/tokens.css">
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="shared/css/components.css">
+  <link rel="stylesheet" href="index.css">
+  <script type="module" src="index.js"></script>
+</head>
+<body>
+  <main class="inicio">
+    <img class="inicio__logo" src="shared/img/logo-blanco.png" alt="Sierra Morena Restaurant" width="530" height="269">
+    <h1 class="inicio__titulo">Demo del sistema</h1>
+    <section class="inicio__bloque" aria-labelledby="titulo-qr">
+      <h2 id="titulo-qr" class="inicio__subtitulo">Menú QR por mesa</h2>
+      <ul id="lista-mesas" class="inicio__mesas"></ul>
+      <a class="inicio__enlace" href="menu/">Abrir el menú sin mesa (modo consulta)</a>
+    </section>
+    <section class="inicio__bloque" aria-labelledby="titulo-pantallas">
+      <h2 id="titulo-pantallas" class="inicio__subtitulo">Pantallas del personal</h2>
+      <ul class="inicio__pendientes">
+        <li>Comanda <span class="pastilla pastilla--contorno">Próximamente</span></li>
+        <li>Cocina <span class="pastilla pastilla--contorno">Próximamente</span></li>
+        <li>Panel <span class="pastilla pastilla--contorno">Próximamente</span></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

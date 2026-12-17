@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C1917">
+  <meta name="description" content="Menú digital de Sierra Morena Restaurant.">
+  <title>Menú · Sierra Morena Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/components.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="encabezado">
+      <img class="encabezado__logo" src="../shared/img/logo-blanco.png" alt="Sierra Morena Restaurant" width="530" height="269">
+      <div id="encabezado-estado" class="encabezado__estado"></div>
+    </header>
+    <nav id="categorias" class="categorias" aria-label="Categorías del menú"></nav>
+    <main id="contenido" class="contenido" aria-live="polite"></main>
+    <footer id="barra-acciones" class="barra"></footer>
+  </div>
+  <dialog id="hoja-detalle" class="hoja"></dialog>
+  <dialog id="dialogo-confirmar" class="dialogo"></dialog>
+</body>
+</html>
