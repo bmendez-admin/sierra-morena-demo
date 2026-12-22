@@ -1,14 +1,22 @@
-import { cerrarSesion, iniciarSesion } from '../../shared/js/api/auth.js';
-import { aErrorApp } from '../../shared/js/errores.js';
+import { cerrarSesion, iniciarSesion } from '../api/auth.js';
+import { aErrorApp } from '../errores.js';
 
 const PATRON_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const ROLES_PERMITIDOS = Object.freeze(['mesero', 'dueno']);
 
-export function rolPermitido(sesion) {
-  return Boolean(sesion && ROLES_PERMITIDOS.includes(sesion.rol));
+/**
+ * @param {import('../types.js').Sesion|null} sesion
+ * @param {readonly import('../types.js').Rol[]} roles
+ * @returns {boolean}
+ */
+export function rolPermitido(sesion, roles) {
+  return Boolean(sesion && roles.includes(sesion.rol));
 }
 
-export function prepararLogin(formulario, alEntrar) {
+/**
+ * @param {HTMLFormElement} formulario
+ * @param {{ roles: readonly import('../types.js').Rol[], sinAcceso: string, alEntrar: (sesion: import('../types.js').Sesion) => void }} opciones
+ */
+export function prepararLogin(formulario, { roles, sinAcceso, alEntrar }) {
   const correo = formulario.elements.namedItem('correo');
   const contrasena = formulario.elements.namedItem('contrasena');
   const error = formulario.querySelector('#sesion-error');
@@ -33,9 +41,9 @@ export function prepararLogin(formulario, alEntrar) {
     mostrarError('');
     try {
       const sesion = await iniciarSesion(correo.value, contrasena.value);
-      if (!rolPermitido(sesion)) {
+      if (!rolPermitido(sesion, roles)) {
         await cerrarSesion();
-        mostrarError('Este usuario no tiene acceso a la comanda.');
+        mostrarError(sinAcceso);
         return;
       }
       contrasena.value = '';

@@ -58,3 +58,8 @@ export async function cancelarCuentaVacia(cuentaId) {
 export async function liberarMesa(mesaId) {
   return fuente().liberarMesa(mesaId);
 }
+
+/** @returns {Promise<import('../types.js').Ronda>} */
+export async function entregarRonda(rondaId) {
+  return fuente().entregarRonda(rondaId);
+}

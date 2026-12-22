@@ -9,15 +9,37 @@ function obtenerRegion() {
   return region;
 }
 
-export function mostrarToast(mensaje, { tipo = 'exito', duracion = 3600 } = {}) {
-  const toast = crear('div', { clase: `toast toast--${tipo}` }, [
+function retirar(toast) {
+  if (!toast.isConnected || toast.classList.contains('toast--saliendo')) return;
+  toast.classList.add('toast--saliendo');
+  toast.addEventListener('animationend', () => toast.remove(), { once: true });
+  window.setTimeout(() => toast.remove(), 400);
+}
+
+/**
+ * @param {string} mensaje
+ * @param {{ tipo?: 'exito'|'error', duracion?: number, accion?: { texto: string, alTocar: () => void } }} [opciones]
+ */
+export function mostrarToast(mensaje, { tipo = 'exito', duracion = 3600, accion = null } = {}) {
+  const toast = crear('div', { clase: `toast toast--${tipo}${accion ? ' toast--con-accion' : ''}` }, [
     icono(tipo === 'exito' ? 'check' : 'alerta', { tamano: 18 }),
-    crear('span', { texto: mensaje }),
+    crear('span', { clase: 'toast__texto', texto: mensaje }),
   ]);
+  if (accion) {
+    toast.append(
+      crear('button', {
+        clase: 'toast__accion',
+        texto: accion.texto,
+        attrs: { type: 'button' },
+        on: {
+          click: () => {
+            retirar(toast);
+            accion.alTocar();
+          },
+        },
+      }),
+    );
+  }
   obtenerRegion().append(toast);
-  window.setTimeout(() => {
-    toast.classList.add('toast--saliendo');
-    toast.addEventListener('animationend', () => toast.remove(), { once: true });
-    window.setTimeout(() => toast.remove(), 400);
-  }, duracion);
+  window.setTimeout(() => retirar(toast), duracion);
 }

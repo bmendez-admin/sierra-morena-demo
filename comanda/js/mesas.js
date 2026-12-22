@@ -34,6 +34,11 @@ function tarjetaAviso(aviso, alAtender) {
   ]);
 }
 
+function marcaListas(cantidad) {
+  if (!cantidad) return null;
+  return crear('span', { clase: 'pastilla marca-lista', texto: cantidad === 1 ? 'Ronda lista' : `${cantidad} rondas listas` });
+}
+
 function tarjetaMesa(mesa, seleccionada, alElegir) {
   const ocupada = mesa.estado === 'ocupada' || mesa.estado === 'por_cobrar';
   const detalle = ocupada
@@ -41,7 +46,8 @@ function tarjetaMesa(mesa, seleccionada, alElegir) {
         crear('span', { clase: 'mesa__dato', texto: `${mesa.personas} pers · ${tiempoTranscurrido(mesa.abierta_en)}` }),
         crear('span', { clase: 'mesa__total', texto: formatearPrecio(mesa.total) }),
         crear('span', { clase: 'mesa__dato', texto: mesa.mesero }),
-      ]
+        marcaListas(mesa.rondas_listas),
+      ].filter(Boolean)
     : [];
   return crear(
     'button',
@@ -71,7 +77,8 @@ function tarjetaLlevar(cuenta, seleccionada, alElegir) {
       crear('span', { clase: 'llevar__nombre', texto: cuenta.cliente_nombre }),
       crear('span', { clase: 'llevar__dato', texto: `${tiempoTranscurrido(cuenta.abierta_en)} · ${cuenta.mesero}` }),
       crear('span', { clase: 'llevar__total', texto: formatearPrecio(cuenta.total) }),
-    ],
+      marcaListas(cuenta.rondas_listas),
+    ].filter(Boolean),
   );
 }
 

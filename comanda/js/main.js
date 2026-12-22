@@ -7,13 +7,17 @@ import {
   agregarRonda,
   cancelarCuentaVacia,
   cerrarCuenta,
+  entregarRonda,
   liberarMesa,
   listarMesas,
   listarParaLlevar,
   obtenerCuenta,
 } from '../../shared/js/api/comanda.js';
+import { CONFIG } from '../../shared/js/config.js';
 import { aErrorApp } from '../../shared/js/errores.js';
 import { escucharCambios } from '../../shared/js/realtime.js';
+import { ejecutarConBoton } from '../../shared/js/ui/boton.js';
+import { prepararLogin, rolPermitido } from '../../shared/js/ui/login.js';
 import { abrirFormulario, confirmarAccion } from '../../shared/js/utils/dialogos.js';
 import { crear } from '../../shared/js/utils/dom.js';
 import { formatearPrecio } from '../../shared/js/utils/format.js';
@@ -23,9 +27,8 @@ import { abrirCierre } from './cierre.js';
 import { crearPanelCuenta } from './cuenta.js';
 import { renderPanelMesas, renderPanelMesasCargando } from './mesas.js';
 import { aPartidasNuevas, agregarARonda, leerRonda, quitarDeRonda, vaciarRonda } from './ronda-local.js';
-import { prepararLogin, rolPermitido } from './sesion.js';
 
-const INTERVALO_REFRESCO_MS = 30000;
+const ROLES = Object.freeze(['mesero', 'dueno']);
 
 const nodos = {
   vistaSesion: document.getElementById('vista-sesion'),
@@ -48,6 +51,7 @@ const estado = {
 };
 
 let detenerCambios = null;
+let listasPrevias = null;
 let reloj = null;
 let turnoRefresco = 0;
 
@@ -85,6 +89,7 @@ async function refrescar() {
     if (seleccion?.tipo === 'llevar') cuentaId = seleccion.id;
     const cuenta = cuentaId ? await obtenerCuenta(cuentaId) : null;
     if (turno !== turnoRefresco) return;
+    avisarRondasListas(mesas, llevar);
     estado.datos = { mesas, llevar, avisos };
     estado.cuenta = cuenta;
     estado.cargandoCuenta = false;
@@ -94,6 +99,19 @@ async function refrescar() {
     estado.cargandoCuenta = false;
     manejarError(error);
   }
+}
+
+function avisarRondasListas(mesas, llevar) {
+  const actuales = new Map([
+    ...mesas.map((mesa) => [`mesa:${mesa.cuenta_id}`, { etiqueta: `Mesa ${mesa.numero}`, listas: mesa.rondas_listas }]),
+    ...llevar.map((cuenta) => [`llevar:${cuenta.id}`, { etiqueta: `Para llevar · ${cuenta.cliente_nombre}`, listas: cuenta.rondas_listas }]),
+  ]);
+  if (listasPrevias) {
+    for (const [clave, { etiqueta, listas }] of actuales) {
+      if (listas > (listasPrevias.get(clave)?.listas ?? 0)) mostrarToast(`${etiqueta}: ronda lista para servir.`, { duracion: 5000 });
+    }
+  }
+  listasPrevias = actuales;
 }
 
 function seleccionar(seleccion) {
@@ -112,23 +130,8 @@ function volver() {
   renderTodo();
 }
 
-async function conBoton(boton, tarea) {
-  if (boton?.disabled) return undefined;
-  if (boton) {
-    boton.disabled = true;
-    boton.setAttribute('aria-busy', 'true');
-  }
-  try {
-    return await tarea();
-  } catch (error) {
-    manejarError(error);
-    return undefined;
-  } finally {
-    if (boton?.isConnected) {
-      boton.disabled = false;
-      boton.removeAttribute('aria-busy');
-    }
-  }
+function conBoton(boton, tarea) {
+  return ejecutarConBoton(boton, tarea, manejarError);
 }
 
 function campoTexto({ id, etiqueta, maximo, autocompletar = 'off' }) {
@@ -251,6 +254,14 @@ const acciones = {
     }
   },
 
+  async entregarRonda(cuenta, ronda, boton) {
+    const entregada = await conBoton(boton, () => entregarRonda(ronda.id));
+    if (entregada) {
+      mostrarToast(`Ronda ${entregada.numero} entregada.`, { duracion: 2000 });
+      await refrescar();
+    }
+  },
+
   async cerrarCuenta(cuenta) {
     const datos = await abrirCierre(nodos.hoja, cuenta);
     if (!datos) return;
@@ -306,7 +317,7 @@ async function entrar(sesion) {
   }
   await refrescar();
   detenerCambios = escucharCambios(refrescar);
-  reloj = window.setInterval(refrescar, INTERVALO_REFRESCO_MS);
+  reloj = window.setInterval(refrescar, CONFIG.INTERVALO_REFRESCO_MS);
 }
 
 async function salir(mensaje = null) {
@@ -316,14 +327,15 @@ async function salir(mensaje = null) {
   estado.seleccion = null;
   estado.cuenta = null;
   estado.datos = { mesas: [], llevar: [], avisos: [] };
+  listasPrevias = null;
   await cerrarSesion();
   mostrarLogin();
   if (mensaje) nodos.formulario.querySelector('#sesion-error').textContent = mensaje;
 }
 
 nodos.salir.addEventListener('click', () => salir());
-prepararLogin(nodos.formulario, entrar);
+prepararLogin(nodos.formulario, { roles: ROLES, sinAcceso: 'Este usuario no tiene acceso a la comanda.', alEntrar: entrar });
 
 const sesion = sesionActual();
-if (rolPermitido(sesion)) entrar(sesion);
+if (rolPermitido(sesion, ROLES)) entrar(sesion);
 else mostrarLogin();

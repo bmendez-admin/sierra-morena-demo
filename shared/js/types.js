@@ -13,14 +13,14 @@
 /** @typedef {{ numero: number }} MesaPublica */
 
 /** @typedef {{ id: string, nombre: string, correo: string, rol: Rol }} Sesion */
-/** @typedef {{ id: string, numero: number, estado: EstadoMesa, cuenta_id: string|null, personas: number|null, abierta_en: string|null, total: number, mesero: string|null, avisos: TipoAviso[] }} MesaResumen */
-/** @typedef {{ id: string, cliente_nombre: string, abierta_en: string, total: number, mesero: string }} ParaLlevarResumen */
+/** @typedef {{ id: string, numero: number, estado: EstadoMesa, cuenta_id: string|null, personas: number|null, abierta_en: string|null, total: number, mesero: string|null, rondas_listas: number, avisos: TipoAviso[] }} MesaResumen */
+/** @typedef {{ id: string, cliente_nombre: string, abierta_en: string, total: number, mesero: string, rondas_listas: number }} ParaLlevarResumen */
 /** @typedef {{ producto_id: string, opcion_ids: string[], cantidad: number, nota: string|null }} PartidaNueva */
 /** @typedef {{ id: string, nombre: string, cantidad: number, precio_unitario: number, opciones: string[], nota: string|null, estado: 'activa'|'cancelada' }} Partida */
-/** @typedef {{ id: string, numero: number, estado: EstadoRonda, enviada_en: string, iniciada_en: string|null, lista_en: string|null, partidas: Partida[] }} Ronda */
+/** @typedef {{ id: string, numero: number, estado: EstadoRonda, enviada_en: string, iniciada_en: string|null, lista_en: string|null, entregada_en: string|null, partidas: Partida[] }} Ronda */
 /** @typedef {'efectivo'|'tarjeta'} MetodoPago */
 /** @typedef {{ id: string, tipo: 'mesa'|'llevar', mesa_id: string|null, mesa_numero: number|null, cliente_nombre: string|null, mesero: string, personas: number|null, estado: 'abierta'|'cerrada'|'cancelada', abierta_en: string, cerrada_en: string|null, metodo_pago: MetodoPago|null, subtotal: number, propina: number, total: number, rondas: Ronda[] }} Cuenta */
-/** @typedef {{ ronda_id: string, cuenta_tipo: 'mesa'|'llevar', etiqueta: string, mesero: string, personas: number|null, numero_ronda: number, estado: EstadoRonda, enviada_en: string, partidas: Partida[] }} TicketCocina */
+/** @typedef {{ ronda_id: string, cuenta_tipo: 'mesa'|'llevar', etiqueta: string, mesero: string, personas: number|null, numero_ronda: number, estado: EstadoRonda, enviada_en: string, iniciada_en: string|null, lista_en: string|null, partidas: Partida[] }} TicketCocina */
 /** @typedef {{ id: string, mesa_numero: number, tipo: TipoAviso, creado_en: string }} Aviso */
 
 /** @typedef {{ venta: number, tickets: number, ticket_promedio: number, comensales: number, propinas: number, para_llevar: number, venta_misma_dia_semana_pasada: number }} KpisDia */

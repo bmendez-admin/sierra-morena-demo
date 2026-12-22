@@ -473,3 +473,95 @@ textarea.campo__entrada {
     border-radius: var(--radio-xl);
   }
 }
+
+.sesion {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--espacio-6) var(--espacio-4);
+  background: var(--color-marca);
+}
+
+.sesion__tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: min(100%, 400px);
+  padding: var(--espacio-8) var(--espacio-6);
+  border-radius: var(--radio-xl);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-2);
+}
+
+.sesion__logo {
+  width: 150px;
+  height: auto;
+  align-self: center;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+  background: var(--color-marca);
+}
+
+.sesion__titulo {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-2xl);
+  font-weight: var(--peso-fuerte);
+  text-align: center;
+}
+
+.barra-superior {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  min-height: 56px;
+  padding: var(--espacio-2) var(--espacio-4);
+  padding-top: calc(var(--espacio-2) + env(safe-area-inset-top));
+  background: var(--color-marca);
+  color: var(--color-marca-texto);
+}
+
+.barra-superior__logo {
+  width: 92px;
+  height: auto;
+}
+
+.barra-superior__usuario {
+  margin-left: auto;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+}
+
+.barra-superior__salir {
+  min-height: 36px;
+  border-color: var(--color-marca-borde);
+  color: var(--color-marca-texto);
+  font-size: var(--texto-sm);
+}
+
+.barra-superior__salir:hover:not(:disabled) {
+  background: var(--color-marca-2);
+}
+
+.toast__texto {
+  flex: 1;
+}
+
+.toast--con-accion {
+  pointer-events: auto;
+}
+
+.toast__accion {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 var(--espacio-3);
+  border-radius: var(--radio-sm);
+  background: var(--color-marca-2);
+  color: var(--color-marca-texto);
+  font-weight: var(--peso-fuerte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toast__accion:hover {
+  background: var(--color-marca-borde);
+}

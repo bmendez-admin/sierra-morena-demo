@@ -41,6 +41,10 @@ function cuentaPublica(cuenta) {
   });
 }
 
+function rondasListas(cuenta) {
+  return cuenta ? cuenta.rondas.filter((ronda) => ronda.estado === 'lista').length : 0;
+}
+
 function buscarCuentaAbierta(estado, cuentaId) {
   const cuenta = estado.cuentas.find((registro) => registro.id === cuentaId);
   if (!cuenta) throw new ErrorApp('CUENTA_NO_ENCONTRADA');
@@ -86,6 +90,7 @@ export async function listarMesas() {
       abierta_en: cuenta?.abierta_en ?? null,
       total: cuenta?.subtotal ?? 0,
       mesero: cuenta?.mesero ?? null,
+      rondas_listas: rondasListas(cuenta),
       avisos,
     };
   });
@@ -103,6 +108,7 @@ export async function listarParaLlevar() {
       abierta_en: cuenta.abierta_en,
       total: cuenta.subtotal,
       mesero: cuenta.mesero,
+      rondas_listas: rondasListas(cuenta),
     }));
 }
 
@@ -174,6 +180,7 @@ export async function agregarRonda(cuentaId, partidasNuevas) {
       enviada_en: new Date().toISOString(),
       iniciada_en: null,
       lista_en: null,
+      entregada_en: null,
       partidas,
     };
     cuenta.rondas.push(ronda);
@@ -233,5 +240,19 @@ export async function liberarMesa(mesaId) {
   modificarAlmacen((estado) => {
     if (estado.mesas[mesaId]?.estado !== 'por_limpiar') throw new ErrorApp('MESA_NO_DISPONIBLE');
     estado.mesas[mesaId] = { estado: 'libre' };
+  });
+}
+
+export async function entregarRonda(rondaId) {
+  requerirRol(ROLES);
+  if (typeof rondaId !== 'string') throw new ErrorApp('DATOS');
+  await esperar(LATENCIA_ACCION);
+  return modificarAlmacen((estado) => {
+    const cuenta = estado.cuentas.find((registro) => registro.estado === 'abierta' && registro.rondas.some((ronda) => ronda.id === rondaId));
+    const ronda = cuenta?.rondas.find((registro) => registro.id === rondaId);
+    if (!ronda || ronda.estado !== 'lista') throw new ErrorApp('RONDA_NO_DISPONIBLE');
+    ronda.estado = 'entregada';
+    ronda.entregada_en = new Date().toISOString();
+    return structuredClone(ronda);
   });
 }

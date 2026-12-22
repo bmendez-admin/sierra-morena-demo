@@ -102,12 +102,20 @@ export function crearPanelCuenta(nodo, acciones) {
     }
     for (const enviada of [...cuenta.rondas].reverse()) {
       bloques.push(
-        crear('section', { clase: 'cuenta__bloque' }, [
+        crear('section', { clase: `cuenta__bloque${enviada.estado === 'lista' ? ' cuenta__bloque--lista' : ''}` }, [
           crear('h3', { clase: 'cuenta__bloque-titulo' }, [
             `Ronda ${enviada.numero} · ${formatearHora(enviada.enviada_en)}`,
             crear('span', { clase: `pastilla estado-ronda estado-ronda--${enviada.estado}`, texto: ESTADO_RONDA[enviada.estado] }),
           ]),
           crear('ul', { clase: 'partidas' }, enviada.partidas.map((partida) => lineaPartida(partida))),
+          enviada.estado === 'lista'
+            ? crear('button', {
+                clase: 'boton boton--primario boton--bloque',
+                texto: 'Marcar como entregada',
+                attrs: { type: 'button' },
+                on: { click: (evento) => acciones.entregarRonda(cuenta, enviada, evento.currentTarget) },
+              })
+            : null,
         ]),
       );
     }

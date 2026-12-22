@@ -12,6 +12,7 @@ export const MENSAJES = Object.freeze({
   CUENTA_CERRADA: 'Esta cuenta ya está cerrada.',
   CUENTA_VACIA: 'La cuenta no tiene platillos para cobrar.',
   CUENTA_CON_PEDIDOS: 'La cuenta ya tiene pedidos enviados a cocina; no se puede cancelar.',
+  RONDA_NO_DISPONIBLE: 'La ronda cambió de estado. La pantalla ya se actualizó.',
   PRODUCTO_AGOTADO: 'Uno de los platillos o de sus opciones se agotó. Revisa la ronda.',
   DESCONOCIDO: 'Algo salió mal. Intenta de nuevo.',
 });
