@@ -1,13 +1,10 @@
-import { CONFIG } from '../config.js';
-import { ErrorApp } from '../errores.js';
+import { elegirFuente } from './fuente.js';
 import * as mock from '../mocks/avisos.mock.js';
 
 const FUENTES = Object.freeze({ mock });
 
 function fuente() {
-  const seleccionada = FUENTES[CONFIG.FUENTE_DATOS];
-  if (!seleccionada) throw new ErrorApp('FUENTE_NO_DISPONIBLE');
-  return seleccionada;
+  return elegirFuente('avisos', FUENTES);
 }
 
 /** @returns {Promise<import('../types.js').Aviso>} */
